@@ -2,6 +2,8 @@ package com.example.biblioteca;
 
 import com.example.biblioteca.models.Book;
 import com.example.biblioteca.models.listBook;
+import com.example.biblioteca.models.listUser;
+import com.example.biblioteca.models.User;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -20,7 +22,7 @@ public class BibliotecaApplication {
     }
 
     @Bean
-    public CommandLineRunner demo(listBook bookList) {
+    public CommandLineRunner demoBooks(listBook bookList) {
         return (args) -> {
             Book a = new Book(1, "Cien años de soledad", "Gabriel García Márquez", "1967");
             Book b = new Book(2, "1984", "George Orwell", "1949");
@@ -45,5 +47,26 @@ public class BibliotecaApplication {
             bookList.agregar(j);
         };
     }
+
+    @Bean
+    public listUser userList(){return new listUser();}
+
+    @Bean
+    public CommandLineRunner demoUsers(listUser userList){
+        return (args) -> {
+            User a = User.builder().nombre("Laura").apellido("Gómez").email("laura.gomez@example.com").telefono("3001234567").direccion("Calle 10 #5-20").contrasenia("clave123").build();
+            User b = User.builder().nombre("Carlos").apellido("Pérez").email("carlos.perez@example.com").telefono("3019876543").direccion("Carrera 7 #45-89").contrasenia("segura456").build();
+            User c = User.builder().nombre("Ana").apellido("Martínez").email("ana.martinez@example.com").telefono("3025551122").direccion("Av. Libertador #100").contrasenia("pass789").build();
+            User d = User.builder().nombre("Julián").apellido("Rodríguez").email("julian.rod@example.com").telefono("3034447788").direccion("Calle 23 #12-34").contrasenia("julian321").build();
+            User e = User.builder().nombre("Sofía").apellido("López").email("sofia.lopez@example.com").telefono("3043332211").direccion("Cra 50 #30-10").contrasenia("sofia456").build();
+
+            userList.agregarUser(a);
+            userList.agregarUser(b);
+            userList.agregarUser(c);
+            userList.agregarUser(d);
+            userList.agregarUser(e);
+        };
+    }
+
 
 }

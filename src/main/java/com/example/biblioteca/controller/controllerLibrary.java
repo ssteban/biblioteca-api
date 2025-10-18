@@ -8,13 +8,13 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/user")
-public class mainController {
+@RequestMapping("/library")
+public class controllerLibrary {
 
     private final listBook bookList;
 
     @Autowired
-    public mainController(listBook bookList) {
+    public controllerLibrary(listBook bookList) {
         this.bookList = bookList;
     }
 

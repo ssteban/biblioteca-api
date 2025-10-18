@@ -1,14 +1,12 @@
 package com.example.biblioteca.models;
 
-import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
-import java.util.ArrayList;
+import lombok.experimental.SuperBuilder;
 
 @Data
-@AllArgsConstructor
+@SuperBuilder
 @NoArgsConstructor
 public class User extends Persona {
-    private ArrayList<Book> books;
+
 }
